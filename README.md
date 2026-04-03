@@ -44,17 +44,13 @@ pygame-dodge-game/
 ├─ settings.py
 ├─ highscore.txt
 └─ assets/
-   ├─ images/
-   │  ├─ background.png
-   │  ├─ player.png
-   │  └─ enemy.png
-   └─ sounds/
-      ├─ bgm.mp3
-      └─ hit.wav
+   └─ images/
+      └─ background.png
+ 
 
 ---
 
-##五、安装与运行
+## 五、安装与运行
 1）克隆仓库
 BASH
 git clone https://gitee.com/你的用户名/pygame-dodge-game.git
