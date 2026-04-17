@@ -3,6 +3,7 @@ import os
 import random
 import pygame
 import settings
+from score_store import load_high_score, save_high_score
 
 
 class Game:
@@ -82,22 +83,10 @@ class Game:
 
     # ---------- 分数 ----------
     def load_high_score(self):
-        try:
-            if not os.path.exists(settings.HIGH_SCORE_FILE):
-                with open(settings.HIGH_SCORE_FILE, "w", encoding="utf-8") as f:
-                    f.write("0")
-                return 0
-            with open(settings.HIGH_SCORE_FILE, "r", encoding="utf-8") as f:
-                return int(f.read().strip() or 0)
-        except Exception:
-            return 0
+        return load_high_score(settings.HIGH_SCORE_FILE)
 
     def save_high_score(self):
-        try:
-            with open(settings.HIGH_SCORE_FILE, "w", encoding="utf-8") as f:
-                f.write(str(self.high_score))
-        except Exception:
-            pass
+        save_high_score(settings.HIGH_SCORE_FILE, self.high_score)
 
     # ---------- 游戏流程 ----------
     def reset_game_data(self):

@@ -1,93 +1,53 @@
-# 基于 Pygame 的躲避类游戏设计与实现
+# pygame-dodge-game（第 6 周实验版）
 
-> 游戏显示名：**躲避方块**  
-> 仓库名：`pygame-dodge-game`
+本项目已按课程实验要求整理，支持在 PyCharm 中进行 AI 辅助开发、测试与 Git 提交。
 
-## 一、项目简介
+## 老师要求对照
 
-本项目使用 **Python + Pygame** 开发一款 2D 休闲躲避类游戏《躲避方块》。  
-玩家通过方向键（或 WASD）控制角色移动，躲避不断下落的障碍物，存活时间越长得分越高。
+1. 已使用 Git 管理项目（包含 `.git`）。
+2. 项目可直接关联 gitee 远程仓库。
+3. 可在 PyCharm 打开并运行（入口文件：`main.py`）。
+4. 提供 AI 提示词目录：`prompt/skill.md`。
+5. 提供基础自动化测试：`tests/test_score_store.py`。
+6. 可完成本地提交并 push 回 gitee。
 
-该项目适合作为 Python 课程设计/实践项目，涵盖了游戏循环、事件处理、碰撞检测、状态机、文件读写、音效播放等基础内容。
-
----
-
-## 二、功能特性
-
-- [x] 开始界面（按 **空格** 开始）
-- [x] 玩家移动（方向键 / WASD）
-- [x] 障碍物定时生成与下落
-- [x] 分数统计与难度递增
-- [x] 碰撞检测（碰撞后游戏结束）
-- [x] 结束界面（按 **R** 重新开始）
-- [x] 暂停功能（按 **P** 暂停/继续）
-- [x] 最高分保存（`highscore.txt` 文件读写）
-- [x] 背景音乐与碰撞音效
-- [x] 图片素材替换（无素材时自动回退为矩形绘制）
-
----
-
-## 三、开发环境
-
-- Python 3.8 及以上（推荐 3.10+）
-- Pygame 2.x
-- IDE：PyCharm（可选）
-
----
-
-## 四、项目结构
+## 项目结构
 
 ```text
 pygame-dodge-game/
-├─ main.py
+├─ .agents/
+│  └─ skills/
+│     └─ fastapi-crud/
+│        ├─ SKILL.md
+│        └─ example.py
+├─ prompt/
+│  └─ skill.md
+├─ tests/
+│  └─ test_score_store.py
 ├─ game.py
+├─ main.py
+├─ score_store.py
 ├─ settings.py
-├─ highscore.txt
-└─ assets/
-   └─ images/
-      └─ background.png
- 
+└─ requirement.txt
+```
 
----
+## 运行方式
 
-## 五、安装与运行
-1）克隆仓库
-BASH
-git clone https://gitee.com/你的用户名/pygame-dodge-game.git
-cd pygame-dodge-game
-2）安装依赖
-BASH
-pip install pygame
-3）运行项目
-BASH
+```bash
+pip install -r requirement.txt
 python main.py
-如果你使用的是 PyCharm：右键 main.py → Run 'main' 即可。
+```
 
----
+## 测试方式（敏捷迭代）
 
-## 六、操作说明
+```bash
+python -m unittest tests/test_score_store.py
+```
 
-- **开始界面**
-  - 点击 **“开始游戏”** 按钮进入游戏
-  - （可选）按 `Space` 也可开始
+## gitee 提交示例
 
-- **游戏进行中**
-  - 使用 **方向键 / WASD** 控制角色移动
-  - 点击右上角 **“暂停”** 按钮进入暂停状态
-
-- **暂停状态**
-  - 点击 **“继续游戏”** 按钮恢复游戏
-
-- **游戏结束**
-  - 点击 **“重新开始”** 按钮开始新一局
-
-- **退出游戏**
-  - 点击窗口关闭按钮（`X`）或按 `Esc`
-
-
-
-
-
-
-
-
+```bash
+git add .
+git commit -m "feat: align project with week6 lab requirements"
+git push origin master
+```
